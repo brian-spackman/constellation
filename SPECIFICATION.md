@@ -131,9 +131,8 @@ To ask a human (or steward) to be accountable for an outcome, the system owes th
 
 ---
 
-## License & Attribution
+## License
 
 Copyright © 2026 Brian Spackman.
 
-- **Specification text and architectural diagrams:** Licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](./LICENSE-CC-BY-4.0) — attribution to **Brian Spackman**.
-- **Schemas, protocol mechanics, and reference implementations:** Licensed under the [Apache License, Version 2.0 (Apache-2.0)](./LICENSE-APACHE).
+Licensed under the [Apache License, Version 2.0 (Apache-2.0)](./LICENSE).

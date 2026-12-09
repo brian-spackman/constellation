@@ -1,43 +1,54 @@
 # Constellation
 
-**An open architecture for AI & service orchestration, governance, and accountability.**
+**An open architecture for running AI agents and automated systems with clear human accountability.**
+
+Most organizations feel stuck choosing between locking AI out of real work or taking on unacceptable risk. Static policy documents can't keep up with autonomous software, and handing permanent credentials to scripts and agents creates blind spots no leader can defend.
+
+Constellation solves this with one simple shift: **treat accountability as a chain, not a checkbox.**
 
 ---
 
-## Why Constellation Exists
+## The Core Idea: Two Axes of Accountability
 
-The prevailing industry position on AI governance is that *"AI cannot be accountable—only humans can be accountable."* While well-intentioned, treating accountability as a flat property attached to a single human—and relying on RACI-style splits between "Accountable" and "Responsible"—creates a structural blind spot.
+In real organizations, accountability has never lived in a single cell on a chart—it has always moved along **two independent chains at once**:
 
-In practice, **"responsibility" is a convenient shorthand used to omit the rest of an accountability chain.** When Person A ("Accountable") and Person B ("Responsible") leave a project meeting, B is in fact *accountable to A* for delivering their scope, and B's team members are *accountable to B*. Accountability has always been a **chain**, and it has always operated along **two independent axes at once**:
-
-1. **The Workflow Chain (Horizontal):** Who is accountable for completing *this specific request*—transferring custody (for example, a Tier 1 technician handing a ticket to Tier 2) or subcontracting a specialized step while remaining accountable for the overall outcome.
-2. **The Stewardship Chain (Vertical):** Who is accountable for ensuring *the capability itself* remains healthy, accurate, well-documented, and governed over time—rolling up like an org chart from a service steward through management, the CIO, and the CEO.
+1. **The Workflow Chain (Horizontal):** Who is accountable for completing *this specific task*—passing work along or subcontracting a step while remaining accountable for the outcome.
+2. **The Stewardship Chain (Vertical):** Who is accountable for keeping *the capability itself* healthy, accurate, and governed over time—rolling up like an org chart from a system owner to executive leadership.
 
 ![Two Projections of the Same Graph — Horizontal Workflow vs. Vertical Stewardship](./two-axes-of-accountability.svg)
 
-Once we stop pretending accountability is a single cell on a chart and model it honestly as a two-axis chain, the barrier to governing AI disappears: **AI agents and services *must* hold accountability as intermediate links in both workflow and stewardship chains—under the strict rule that every chain must exit the system and terminate at a named human.**
-
-Furthermore, as AI commoditizes the speed of generating insight, the bottleneck shifts to the speed of *acting* on it. Most organizations move slowly day-to-day because decision rights sit in static policy binders while nobody knows who can approve what in practice.
+When accountability is modeled as an explicit chain instead of a static policy label, AI agents and automated services can participate as accountable intermediate links—under one strict rule: **every chain must terminate at a named human.**
 
 ---
 
-## Why Constellation?
+## Core Principles
 
-Unlike 2010s microservice architectures—which were a voluntary engineering decision to split one application into tiny pieces—today's proliferation of AI agents, scripts, webhooks, and services is happening whether central IT plans for it or not.
-
-Constellation gives you a way to orchestrate and govern that reality without slowing it down:
-
-- **Radically Simple:** Built from just **two primitives** (`Entity` and `Contract`) and **two mandatory records** (a slow-changing `Enrolment Ledger` and a fast-changing `Contract Journal`). Everything else is optional.
-- **Scale-Agnostic:** An entity in Constellation doesn't have to be a microservice. It can be a twenty-line script, an autonomous AI agent, a legacy enterprise monolith, or even an external vendor's black-box system (such as an equipment OEM's predictive-maintenance model collaborating across an organizational boundary without either party surrendering its IP).
-- **One Model for Governance & Execution:** By modeling interactions and ownership as chains of contracts, Constellation addresses **accountability, governance, runtime orchestration, decision rights, access control, auditability, and origin/identity assurance** through a single unified mechanism—and generates **comprehensible projections** so the humans at the end of every chain can genuinely understand what happened under their name.
-- **Your Domain, Your Flavour:** Constellation defines the primitives and invariants, never the products. You define your own **Domain Declaration** to make it whatever flavour fits your environment—from a lightweight self-hosted setup to a full enterprise stack integrated with your existing identity providers, event buses, and data catalogs.
-- **100% Open Source:** Free to adopt, implement, and extend.
+- **Two Primitives, One Model:** Everything is built from just `Entity` (a human, AI agent, script, or enterprise system) and `Contract` (an explicit, scoped agreement). One lightweight mechanism handles delegation, decision rights, access boundaries, and auditability together.
+- **No Standing Keys:** Authority is granted for a specific contract and **expires when the work is done**—letting AI take real operational action without permanently handing over the keys to critical systems.
+- **Comprehensible Human Ownership:** Every person at the end of a chain can see, in plain terms, what is operating under their name—and step in to approve, narrow, or suspend it.
+- **Open & Vendor-Neutral:** Constellation defines the core rules, not a product stack. It works equally well for a small self-hosted setup or a large enterprise environment.
 
 ---
 
-## How Do I Build It?
+## What Does It Look Like in Practice?
 
-Read the specification:
+### At Home — Helpful AI Without Handing Over Master Keys
+- **Today:** You want an AI assistant to add groceries to a shared list, check a family calendar, or print a form. You either hand it full API tokens to your personal accounts (hoping a bad prompt doesn't delete your calendar or email your boss) or give up and copy-paste everything yourself.
+- **With Constellation:** The assistant never holds your passwords or API keys. Narrow helper services handle the grocery list or printer under explicit contracts, anything outside the assistant's lane pauses for a one-tap approval on your phone, and you can see—or pause—everything running under your name in one place.
+
+### In a Homelab or Dev Workflow — Guardrails Enforced by Architecture, Not Prompts
+- **Today:** Coding and ops agents run on machines holding standing SSH keys and GitHub tokens. The only thing stopping an agent from pushing under the wrong account, publishing a private repo, or touching the wrong server is a prompt instruction—and double-checking it every time.
+- **With Constellation:** Agents hold zero standing credentials. Thin service wrappers enforce exact repository, account, and visibility boundaries on every contract; elevated server access is time-bounded, requires a one-tap human sign-off, and vanishes automatically when the task ends.
+
+### In the Enterprise — Real Operational AI With Built-In Control & Audit
+- **Today:** Teams either lock AI into read-only chatbots while people burn days chasing approvals over email, or wire up brittle service accounts with permanent admin access and fragmented logs nobody can untangle during an audit.
+- **With Constellation:** An operations agent can draft an urgent maintenance work-order invoice and move it toward payment—while Constellation enforces segregation of duties (the requester can never approve its own request), automatically escalates high-value spend to a named executive for a clear one-screen sign-off, executes the ERP update under a single-use grant that expires on completion, and hands auditors a complete, tamper-evident chain of custody.
+
+---
+
+## Status & Specification
+
+Constellation is currently published as an open architecture specification (**`v0.1`**), with an updated specification, companion handbook, reference server (`constellationd`), and visual explorer in active development.
 
 - **[`SPECIFICATION.md`](./SPECIFICATION.md)** — The Constellation Architecture Specification (`v0.1`).
 
@@ -45,11 +56,4 @@ Read the specification:
 
 ## License
 
-Copyright © 2026 Brian Spackman.
-
-- **Specification prose and architectural diagrams:** Licensed under [CC BY 4.0](./LICENSE-CC-BY-4.0) (attribution to **Brian Spackman**).
-- **Schemas, protocol mechanics, and reference code:** Licensed under [Apache License 2.0](./LICENSE-APACHE).
-
-## Provenance
-
-Conceived and architected by Brian Spackman; distilled with Gemini 4 Argon (`google/gemini-4-argon`) and reviewed for RFC clarity with Claude Opus 4.8 (`claude-opus-4-8`), 2026-10-28.
+Licensed under the [Apache License 2.0](./LICENSE).
